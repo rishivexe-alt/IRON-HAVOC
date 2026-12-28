@@ -2,24 +2,7 @@
 
 Play it: https://rishivexe-alt.github.io/IRON-HAVOC/
 
-A standalone pixel-art football game built around quarterback movement. Open `index.html` in a browser: there is nothing
-to install or build. It grew out of the *QB Scramble Retro Bowl* userscripts by Darshan Paudel. It contains none of
-Retro Bowl's code, art, sound or team names; those belong to their publisher.
-
-## What came from the original project
-| Original mod | Here |
-|---|---|
-| Velocity model `v += dir * force * accel` (75% sideways), `v *= 0.94` | `js/sim.js` `move()`, constants in `js/core.js` |
-| Dropback until you steer, then the QB stays put | `pocket()` |
-| Crossing the line makes the QB a runner and ends passing | `pocket()`, `throwTo()`, `throwAt()` |
-| 10% scramble boost with forward held | `run()` |
-| Stamina that drains with distance, with a floor | `fatigue()` |
-| Stride rate of 8 frames per unit of speed, capped at 20 fps | `animate()` |
-| Leftover aiming drag must not trigger a dive | `aimEnd()` in `js/main.js` |
-| Pocket shape, edge arcs, tackles riding rushers upfield | `block()`, `rush()`, `engaged()` |
-
-One deliberate change: a single forward tap no longer dives, because new runners press forward by reflex.
-Dive is now X or a double tap.
+A standalone pixel-art football game built around quarterback movement. 
 
 ## Files
 | File | Role |
