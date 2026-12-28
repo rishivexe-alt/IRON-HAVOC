@@ -53,7 +53,7 @@
     // ----- screens -----------------------------------------------------------------
     title(sv) {
       const s = sv.season, live = s && !QS.Season.done(s);
-      this.show(`<section class="title"><h1>QB<br>Scramble</h1><p>Hold the pocket, make the throw, or cross the line and run for it.</p><nav>
+      this.show(`<section class="title"><h1 aria-label="Interception">Inter<br>ception</h1><p>Go deeper. Hold the pocket, make the throw, or cross the line and run for it.</p><nav>
         <button class="go" data-first data-act="season"><span>${live ? 'Continue season' : 'Season'}</span><small>${live ? `${QS.team(s.team).name}, week ${Math.min(s.week + 1, 8)}` : 'Eight weeks and playoffs'}</small></button>
         <button data-act="quick"><span>Quick game</span><small>Pick teams and weather</small></button>
         <button data-act="drill"><span>Two-minute drill</span><small>${sv.drill ? 'Best: level ' + sv.drill : 'Score before time runs out'}</small></button>

@@ -1,4 +1,6 @@
-# QB Scramble
+# Interception
+
+Play it: https://rishivexe-alt.github.io/interception/
 
 A standalone pixel-art football game built around quarterback movement. Open `index.html` in a browser: there is nothing
 to install or build. It grew out of the *QB Scramble Retro Bowl* userscripts by Darshan Paudel. It contains none of

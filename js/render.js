@@ -11,7 +11,7 @@
       // canvas would have to be copied back first, which stalls integrated graphics.
       const cpu = { alpha: false, willReadFrequently: true };
       this.g = this.scene.getContext('2d', cpu); this.e = this.light.getContext('2d', cpu);
-      try { this.post = new QS.Post(canvas); } catch (err) { console.warn('[qb-scramble] shaders unavailable, using plain drawing', err); const c = canvas.cloneNode(); canvas.replaceWith(c); this.cv = canvas = c; c.getContext('2d'); this.post = new QS.Post(c); }
+      try { this.post = new QS.Post(canvas); } catch (err) { console.warn('[interception] shaders unavailable, using plain drawing', err); const c = canvas.cloneNode(); canvas.replaceWith(c); this.cv = canvas = c; c.getContext('2d'); this.post = new QS.Post(c); }
       this.cam = 0; this.zoom = 1; this.zx = 0.5; this.zy = 0.45; this.quality = 1; this.slow = 0;
       this.resize();
     }
