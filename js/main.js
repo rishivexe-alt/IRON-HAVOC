@@ -12,7 +12,7 @@
   const KEY = 'qb-scramble-1'; // the game's first name; kept so saved seasons survive the rename
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; QS.calm = calm;
   const save = { settings: { diff: 'pro', quarter: 120, aim: 'auto', sfx: 0.8, music: 0.45, shake: !calm, flash: !calm, bloom: true, crt: false, replay: true }, season: null, drill: 0, awards: {}, taught: false, quick: { me: 'HAR', opp: 'RED', wx: 'night' } };
-  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(save.settings, d.settings); for (const k of ['season', 'drill', 'awards', 'taught', 'quick']) if (d[k] != null) save[k] = d[k]; } } catch (e) { console.warn('[interception] saved data unreadable, starting fresh', e); }
+  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(save.settings, d.settings); for (const k of ['season', 'drill', 'awards', 'taught', 'quick']) if (d[k] != null) save[k] = d[k]; } } catch (e) { console.warn('[iron-havoc] saved data unreadable, starting fresh', e); }
   if (save.season && (save.season.v !== 1 || !save.season.off || !save.season.table)) save.season = null;
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* private mode: play on without saving */ } };
   const set = save.settings;
@@ -331,7 +331,7 @@
       }
       const demo = this.phase === 'menu', live = this.phase === 'pre' || this.phase === 'live' || this.phase === 'choice';
       rd.world(st, fx, act, ball, {
-        info: m && !demo ? `${this.home.id} ${m.score[0]}  ${this.away.id} ${m.score[1]}` : 'INTERCEPTION',
+        info: m && !demo ? `${this.home.id} ${m.score[0]}  ${this.away.id} ${m.score[1]}` : 'IRON HAVOC',
         under: (g, e, cam) => { if (rep || this.phase === 'cpu' || (m && m.poss)) return; rd.lines(g, e, cam, p.L, demo ? 1e5 : p.first, Math.sin(this.time * 4)); if (this.phase === 'pre') rd.routes(g, p, cam, this.time); },
         over: (g, e, cam) => {
           if (!live || demo || (m && m.poss)) return;
@@ -356,7 +356,7 @@
         this.draw(this.paused ? 1 : clamp(this.acc / DT, 0, 1));
         if (this.match) this.ui.hud(this.match, this.play.carrier && !this.play.carrier.team ? this.play.energy(this.play.carrier) : this.match.energy);
         this.snd.crowd(this.paused ? 0 : clamp(this.st.cheer, 0, 1)); this.snd.music(this.phase === 'menu' || this.phase === 'over');
-      } catch (err) { if (!this.err || this.err < 3) { this.err = (this.err || 0) + 1; console.error('[interception]', err); } }
+      } catch (err) { if (!this.err || this.err < 3) { this.err = (this.err || 0) + 1; console.error('[iron-havoc]', err); } }
     }
   }
   QS.game = new Game(); QS.save = save;
